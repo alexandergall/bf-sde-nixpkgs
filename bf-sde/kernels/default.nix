@@ -413,6 +413,36 @@ let
       };
       additionalModules = additionalModulesDebian;
     };
+    Debian13_8 = {
+      kernelRelease = "6.12.117+deb13-amd64";
+      stdenv = pkgs.gcc14Stdenv;
+      buildTree = mkDebian {
+        spec = {
+          snapshotTimestamp = "20261127T143920Z";
+          arch = {
+            name = "linux-headers-6.12.117+deb13-amd64_6.12.117-1_amd64.deb";
+            sha256 = "06l70kh57qw6z0k3jrhxy12ysycj66z7ngfqbf7askw3dh6s7f76";
+          };
+          common = {
+            name = "linux-headers-6.12.117+deb13-common_6.12.117-1_all.deb";
+            sha256 = "04bn4ydjd00m7w658sak7pyc0wknc2iqfkgr1sff00cafyl064mc";
+          };
+          kbuild = {
+            name = "linux-kbuild-6.12.117+deb13_6.12.117-1_amd64.deb";
+            sha256 = "1sz38wh6352z2v20kw0vb3jb8k2mnfw4d961vml4rl72ll2y26l2";
+          };
+          source = {
+            name = "linux-source-6.12_6.12.117-1_all.deb";
+            sha256 = "0d9q803627g64zhzfckfm8a2ij3piid1hg8ihakfrwf72m9k4hci";
+          };
+        };
+        patchelfInputs = [ elfutils ];
+      };
+      patches = {
+        "9.13.4" = [ ./bf-drivers-kernel.patch ];
+      };
+      additionalModules = additionalModulesDebian;
+    };
   };
   kernelEnabled = _: spec:
     ! (spec.disable or false) &&
