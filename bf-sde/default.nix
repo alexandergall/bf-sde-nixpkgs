@@ -337,10 +337,10 @@ let
           src = pkgs.fetchFromGitHub {
             repo = "open-p4studio";
             owner = "p4lang";
-            rev = "4fc6e4";
-            hash = "sha256-ohHb56B88exX0BmlyM7nz8ROUkP94vbeoUeskGZziT0=";
+            rev = "dd59066";
+            hash = "sha256-vWT4lkYGjGIaR74eSkWcn0CCJ5RKs7K8wkBaaDr9Jis=";
           };
-          patches = [ src-for-asic/bf-switchd.patch ];
+          patches = [];
           rdc = fetchFromStore {
             name = "bf-sde-9.13.4.tgz";
             outputHash = "1515fae8ec3abe644099c6cf3b9843bc1daaba1a6c39b3f57eb7b4edb5959669";
