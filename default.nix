@@ -31,8 +31,8 @@ let
   p4lang-nixpkgs = pkgs.fetchFromGitHub {
     repo = "p4lang-nixpkgs";
     owner = "alexandergall";
-    rev = "31ba99";
-    hash = "sha256-Y8VHjkR3QNs7bnxbzPzwtfxBld2xHfuchPoq9481ogY=";
+    rev = "6d2104d";
+    hash = "sha256-l1s2bkwaLnMIbGwlUOB/k9G8AtJf0CichLuKwAjSbLk=";
   };
   pkgs = import nixpkgs ( attrs // {
     overlays = (import ./overlay.nix) {
