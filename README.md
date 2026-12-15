@@ -1,3 +1,6 @@
+NOTE: this branch is no longer maintained. Please use the version of
+the SDE based on Open P4 Studio on the master brach.
+
 # bf-sde-nixpkgs
 
 This project provides packaging of the Intel Tofino SDE for the Nix
